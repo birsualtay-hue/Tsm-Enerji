@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projelerimiz | TSM Enerji</title>
+<meta name="description" content="TSM Enerji'nin Türkiye genelinde yürüttüğü enerji üretim, altyapı ve verimlilik projelerinden seçmeler.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B2545;
+    --navy-light:#123B6D;
+    --accent:#FF6B35;
+    --accent-light:#FF8C5A;
+    --bg:#FFFFFF;
+    --surface:#F5F7FA;
+    --card:#FFFFFF;
+    --text:#1F2937;
+    --muted:#64748B;
+    --border:#E5E9F0;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(11,37,69,0.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;}
+  img{max-width:100%;display:block;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  section{padding:70px 0;}
+  .section-tag{color:var(--accent);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;}
+  .section-title{font-size:28px;font-weight:800;color:var(--navy);margin-top:8px;letter-spacing:-0.5px;}
+  .section-sub{color:var(--muted);max-width:640px;margin-top:14px;font-size:15.5px;}
+  .center{text-align:center;margin-left:auto;margin-right:auto;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:999px;font-weight:700;font-size:15px;transition:.25s;border:2px solid transparent;cursor:pointer;}
+  .btn-accent{background:linear-gradient(135deg,var(--accent),var(--accent-light));color:#fff;box-shadow:0 8px 20px rgba(255,107,53,0.35);}
+  .btn-accent:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,107,53,0.45);}
+  .btn-navy{border-color:var(--navy);color:var(--navy);}
+  .btn-navy:hover{background:var(--navy);color:#fff;}
+
+  /* Topbar */
+  .topbar{background:var(--navy);color:#cfd9ea;font-size:13px;}
+  .topbar .container{display:flex;justify-content:space-between;align-items:center;height:40px;flex-wrap:wrap;gap:6px;}
+  .topbar-left{display:flex;gap:22px;flex-wrap:wrap;}
+  .topbar a{color:#cfd9ea;}
+  .topbar-left span{display:inline-flex;align-items:center;gap:6px;}
+  .topbar-right{display:flex;align-items:center;gap:16px;}
+  .lang-switch a{font-weight:700;color:#cfd9ea;padding:3px 7px;border-radius:5px;}
+  .lang-switch a.active{background:rgba(255,255,255,0.15);color:#fff;}
+  .topbar-social{display:flex;gap:14px;}
+  .topbar-social a{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:12px;}
+  .topbar-social a:hover{background:var(--accent);}
+
+  /* Header */
+  header.main{position:sticky;top:0;z-index:50;box-shadow:0 2px 18px rgba(11,37,69,0.2);background-image:linear-gradient(120deg, rgba(11,37,69,0.82), rgba(18,59,109,0.68)), url('tsm-hero-bg.jpg');background-size:cover;background-position:center 35%;}
+  .navwrap{display:flex;align-items:center;justify-content:space-between;height:96px;}
+  .logo{background:#fff;padding:8px 16px;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,0.18);display:inline-flex;align-items:center;}
+  nav.mainnav ul{display:flex;gap:6px;align-items:center;}
+  nav.mainnav > ul > li{position:relative;}
+  nav.mainnav > ul > li > a{padding:12px 14px;font-weight:600;font-size:15px;color:#fff;border-radius:8px;display:block;}
+  nav.mainnav > ul > li:hover > a{color:var(--accent-light);}
+  .dropdown{position:absolute;top:100%;left:0;background:#fff;min-width:280px;box-shadow:var(--shadow);border-radius:10px;padding:10px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s;}
+  nav.mainnav > ul > li:hover .dropdown{opacity:1;visibility:visible;transform:translateY(0);}
+  .dropdown a{display:block;padding:9px 12px;border-radius:7px;font-size:14px;color:var(--text);}
+  .dropdown a:hover{background:var(--surface);color:var(--accent);}
+  .header-cta{display:flex;align-items:center;gap:16px;}
+  .header-phone{font-weight:700;color:#fff;font-size:15px;}
+  .header-phone small{display:block;color:#dbe6f5;font-weight:500;font-size:12px;}
+  .burger{display:none;font-size:26px;background:none;border:none;color:#fff;cursor:pointer;}
+
+  /* Page hero / breadcrumb */
+  .page-hero{background:var(--surface);border-bottom:1px solid var(--border);padding:40px 0;}
+  .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);font-weight:600;flex-wrap:wrap;}
+  .breadcrumb a{color:var(--muted);}
+  .breadcrumb a:hover{color:var(--accent);}
+  .breadcrumb span.sep{color:var(--border);}
+  .breadcrumb span.current{color:var(--accent);}
+  .page-hero h1{font-size:28px;font-weight:800;color:var(--navy);letter-spacing:-.4px;margin-top:12px;}
+  .page-hero p{color:var(--muted);font-size:15px;max-width:640px;margin-top:8px;}
+
+  /* Generic card */
+  .card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);padding:26px;}
+
+  /* Footer */
+  footer{background:#fff;color:var(--muted);padding:64px 0 0;border-top:1px solid var(--border);}
+  .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:44px;border-bottom:1px solid var(--border);}
+  .footer-grid p{font-size:13.5px;color:var(--muted);margin-top:14px;line-height:1.7;}
+  .footer-grid h6{color:var(--navy);font-size:14.5px;margin-bottom:18px;letter-spacing:.5px;text-transform:uppercase;}
+  .footer-grid ul li{margin-bottom:10px;}
+  .footer-grid ul a{font-size:13.5px;color:var(--muted);}
+  .footer-grid ul a:hover{color:var(--accent);}
+  .footer-social{display:flex;gap:10px;margin-top:18px;}
+  .footer-social a{width:34px;height:34px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:14px;}
+  .footer-social a:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:13px;color:var(--muted);flex-wrap:wrap;gap:10px;}
+
+  /* Projects */
+  .featured-project{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:56px;min-height:360px;display:flex;align-items:flex-end;background-image:linear-gradient(180deg, rgba(11,37,69,0.15), rgba(11,37,69,0.92)), url('tsm-hero-bg.jpg');background-size:cover;background-position:center 40%;}
+  .featured-project .fp-body{padding:36px;color:#fff;}
+  .featured-project .fp-tag{background:var(--accent);display:inline-block;padding:6px 14px;border-radius:999px;font-size:11.5px;font-weight:700;margin-bottom:14px;}
+  .featured-project h2{font-size:24px;font-weight:800;margin-bottom:10px;max-width:640px;}
+  .featured-project p{color:#dbe6f5;font-size:14.5px;max-width:640px;margin-bottom:18px;}
+  .fp-stats{display:flex;gap:14px;flex-wrap:wrap;}
+  .fp-stats span{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);padding:8px 14px;border-radius:10px;font-size:12.5px;font-weight:600;}
+  .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .project-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;transition:.25s;}
+  .project-card:hover{transform:translateY(-6px);border-color:var(--accent);}
+  .project-card .icon-badge{width:52px;height:52px;border-radius:13px;background:linear-gradient(135deg,var(--navy),var(--navy-light));display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+  .project-card .icon-badge svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;}
+  .project-card h4{font-size:15.5px;color:var(--navy);margin-bottom:8px;font-weight:700;}
+  .project-card .meta{font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px;}
+  .status-pill{display:inline-block;font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px;}
+  .status-done{background:#E4F7EA;color:#1E8E4A;}
+  .status-progress{background:#FFF1E6;color:var(--accent);}
+  @media(max-width:1024px){.project-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:768px){.project-grid{grid-template-columns:1fr;}.featured-project{min-height:280px;}.featured-project .fp-body{padding:22px;}}
+
+
+  @media(max-width:768px){
+    nav.mainnav{display:none;}
+    .burger{display:block;}
+    .header-phone{display:none;}
+    .footer-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-left">
+      <span>📞 +90 212 000 00 00</span>
+      <span>✉️ info@ornekenerji.com</span>
+      <span>📍 Silifke, Mersin</span>
+    </div>
+    <div class="topbar-right">
+      <div class="lang-switch">
+        <a href="index.html" class="active">TR</a> / <a href="index-en.html" class="">EN</a>
+      </div>
+      <div class="topbar-social">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="https://www.instagram.com/akkuyunukleer/" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="main">
+  <div class="container navwrap">
+    <a href="index.html" class="logo" aria-label="TSM Enerji">
+      <img src="tsm-enerji-logo.png" alt="TSM Enerji" style="height:46px;width:auto;">
+    </a>
+
+    <nav class="mainnav">
+      <ul>
+        <li><a href="index.html#anasayfa">Anasayfa</a></li>
+        <li><a href="index.html#kurumsal">Kurumsal</a>
+          <ul class="dropdown">
+            <li><a href="index.html#kurumsal">Hakkımızda</a></li>
+            <li><a href="index.html#kurumsal">Kalite Politikamız</a></li>
+            <li><a href="index.html#kurumsal">İlkelerimiz</a></li>
+            <li><a href="belgelerimiz.html">Belgelerimiz</a></li>
+            <li><a href="kariyer.html">Kariyer</a></li>
+            <li><a href="sss.html">Sıkça Sorulan Sorular</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#hizmetler">Hizmetlerimiz</a>
+          <ul class="dropdown">
+            <li><a href="hizmet-uretim-bakim.html">Enerji Üretim Tesisleri İşletme &amp; Bakım</a></li>
+            <li><a href="hizmet-elektrik-altyapi.html">Elektrik Altyapı ve Şebeke Hizmetleri</a></li>
+            <li><a href="hizmet-yenilenebilir-enerji.html">Yenilenebilir Enerji Projeleri (GES/RES)</a></li>
+            <li><a href="hizmet-enerji-verimliligi.html">Enerji Verimliliği Danışmanlığı</a></li>
+            <li><a href="hizmet-trafo-og.html">Trafo ve Orta Gerilim Sistemleri</a></li>
+            <li><a href="hizmet-enh.html">Enerji Nakil Hattı (ENH) Hizmetleri</a></li>
+            <li><a href="hizmet-muhendislik-proje.html">Mühendislik ve Proje Yönetimi</a></li>
+            <li><a href="hizmet-isg.html">İş Sağlığı ve Güvenliği Danışmanlığı</a></li>
+          </ul>
+        </li>
+        <li><a href="projelerimiz.html">Projelerimiz</a></li>
+        <li><a href="index.html#referanslar">Referanslar</a></li>
+        <li><a href="index.html#haberler">Haberler</a></li>
+        <li><a href="index.html#iletisim">İletişim</a></li>
+        <li><a href="dashboard.html">Panel</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-cta">
+      <div class="header-phone">
+        <small>Bize Ulaşın</small>
+        +90 212 000 00 00
+      </div>
+      <a href="teklif-iste.html" class="btn btn-accent">Teklif İste</a>
+      <button class="burger" aria-label="Menü">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- Page hero / breadcrumb -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Anasayfa</a>
+      <span class="sep">/</span>
+      <span class="current">Projelerimiz</span>
+    </div>
+    <h1>Projelerimiz</h1>
+    <p>TSM Enerji'nin Türkiye genelinde yürüttüğü enerji üretim, altyapı ve verimlilik projelerinden seçmeler.</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+
+    <div class="featured-project">
+      <div class="fp-body">
+        <span class="fp-tag">Öne Çıkan Saha</span>
+        <h2>Akkuyu Enerji Santrali Sahası — Silifke/Mersin</h2>
+        <p>TSM Enerji, Mersin/Silifke'de yürütülen büyük ölçekli enerji santrali sahasında elektrik altyapı, mühendislik ve iş sağlığı &amp; güvenliği hizmetleri sunmaktadır.</p>
+        <div class="fp-stats">
+          <span>📍 Silifke / Mersin</span>
+          <span>🛠️ Elektrik Altyapı &amp; Mühendislik</span>
+          <span>🦺 İş Sağlığı ve Güvenliği</span>
+          <span>🟠 Devam Ediyor</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="center" style="max-width:640px;margin-bottom:36px;">
+      <span class="section-tag">Diğer Projelerimiz</span>
+      <h2 class="section-title">Sahalarımızdan Örnekler</h2>
+      <p class="section-sub center">Türkiye genelinde yürüttüğümüz enerji üretim, altyapı ve verimlilik projelerinden seçmeler.</p>
+    </div>
+
+    <div class="project-grid">
+
+      <div class="project-card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg></div>
+        <h4>50 MW GES Santrali Kurulumu</h4>
+        <div class="meta"><span>📍 Konya</span><span>🏷️ Yenilenebilir Enerji</span></div>
+        <span class="status-pill status-done">Tamamlandı</span>
+      </div>
+
+      <div class="project-card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v7"/><path d="M9 21V10"/><path d="M15 21V10"/></svg></div>
+        <h4>Orta Gerilim Şebeke Yenileme</h4>
+        <div class="meta"><span>📍 Adana</span><span>🏷️ Elektrik Altyapı</span></div>
+        <span class="status-pill status-done">Tamamlandı</span>
+      </div>
+
+      <div class="project-card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+        <h4>Enerji Nakil Hattı Yenileme</h4>
+        <div class="meta"><span>📍 Kayseri</span><span>🏷️ ENH Hizmetleri</span></div>
+        <span class="status-pill status-progress">Devam Ediyor</span>
+      </div>
+
+      <div class="project-card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+        <h4>Trafo Merkezi Kurulumu</h4>
+        <div class="meta"><span>📍 Gaziantep</span><span>🏷️ Trafo ve OG Sistemleri</span></div>
+        <span class="status-pill status-done">Tamamlandı</span>
+      </div>
+
+      <div class="project-card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 11-14h-7z"/></svg></div>
+        <h4>Rüzgar Enerjisi Santrali Bakımı</h4>
+        <div class="meta"><span>📍 İzmir</span><span>🏷️ İşletme &amp; Bakım</span></div>
+        <span class="status-pill status-progress">Devam Ediyor</span>
+      </div>
+
+      <div class="project-card">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h4>Enerji Verimliliği Etüdü</h4>
+        <div class="meta"><span>📍 Ankara Sanayi Bölgesi</span><span>🏷️ Enerji Verimliliği</span></div>
+        <span class="status-pill status-done">Tamamlandı</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="tsm-enerji-logo.png" alt="TSM Enerji" style="height:40px;width:auto;display:block;">
+        </div>
+        <p>TSM Enerji; enerji üretim, iletim, dağıtım, yenilenebilir enerji ve bakım-onarım hizmetlerinde güvenilir çözüm ortağınız.</p>
+        <div class="footer-social">
+          <a href="#">f</a><a href="#">in</a><a href="https://www.instagram.com/akkuyunukleer/" target="_blank" rel="noopener">ig</a>
+        </div>
+      </div>
+      <div>
+        <h6>Kurumsal</h6>
+        <ul>
+          <li><a href="index.html#kurumsal">Hakkımızda</a></li>
+          <li><a href="belgelerimiz.html">Belgelerimiz</a></li>
+          <li><a href="kariyer.html">Kariyer</a></li>
+          <li><a href="sss.html">Sıkça Sorulan Sorular</a></li>
+        </ul>
+      </div>
+      <div>
+        <h6>Hizmetlerimiz</h6>
+        <ul>
+          <li><a href="hizmet-uretim-bakim.html">Enerji Üretim Tesisleri İşletme &amp; Bakım</a></li>
+          <li><a href="hizmet-elektrik-altyapi.html">Elektrik Altyapı ve Şebeke Hizmetleri</a></li>
+          <li><a href="hizmet-yenilenebilir-enerji.html">Yenilenebilir Enerji Projeleri</a></li>
+          <li><a href="projelerimiz.html">Projelerimiz</a></li>
+        </ul>
+      </div>
+      <div>
+        <h6>İletişim</h6>
+        <ul>
+          <li>Silifke, Mersin</li>
+          <li>+90 212 000 00 00</li>
+          <li>info@ornekenerji.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TSM Enerji. Tüm hakları saklıdır.</span>
+      <span>Demo amaçlı hazırlanmıştır.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

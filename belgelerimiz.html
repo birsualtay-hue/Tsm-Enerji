@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belgelerimiz | TSM Enerji</title>
+<meta name="description" content="TSM Enerji'nin kalite, çevre, iş güvenliği ve enerji piyasası faaliyetlerine ilişkin sertifika ve yetki belgeleri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B2545;
+    --navy-light:#123B6D;
+    --accent:#FF6B35;
+    --accent-light:#FF8C5A;
+    --bg:#FFFFFF;
+    --surface:#F5F7FA;
+    --card:#FFFFFF;
+    --text:#1F2937;
+    --muted:#64748B;
+    --border:#E5E9F0;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(11,37,69,0.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;}
+  img{max-width:100%;display:block;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  section{padding:70px 0;}
+  .section-tag{color:var(--accent);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;}
+  .section-title{font-size:28px;font-weight:800;color:var(--navy);margin-top:8px;letter-spacing:-0.5px;}
+  .section-sub{color:var(--muted);max-width:640px;margin-top:14px;font-size:15.5px;}
+  .center{text-align:center;margin-left:auto;margin-right:auto;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:999px;font-weight:700;font-size:15px;transition:.25s;border:2px solid transparent;cursor:pointer;}
+  .btn-accent{background:linear-gradient(135deg,var(--accent),var(--accent-light));color:#fff;box-shadow:0 8px 20px rgba(255,107,53,0.35);}
+  .btn-accent:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,107,53,0.45);}
+  .btn-navy{border-color:var(--navy);color:var(--navy);}
+  .btn-navy:hover{background:var(--navy);color:#fff;}
+
+  /* Topbar */
+  .topbar{background:var(--navy);color:#cfd9ea;font-size:13px;}
+  .topbar .container{display:flex;justify-content:space-between;align-items:center;height:40px;flex-wrap:wrap;gap:6px;}
+  .topbar-left{display:flex;gap:22px;flex-wrap:wrap;}
+  .topbar a{color:#cfd9ea;}
+  .topbar-left span{display:inline-flex;align-items:center;gap:6px;}
+  .topbar-right{display:flex;align-items:center;gap:16px;}
+  .lang-switch a{font-weight:700;color:#cfd9ea;padding:3px 7px;border-radius:5px;}
+  .lang-switch a.active{background:rgba(255,255,255,0.15);color:#fff;}
+  .topbar-social{display:flex;gap:14px;}
+  .topbar-social a{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:12px;}
+  .topbar-social a:hover{background:var(--accent);}
+
+  /* Header */
+  header.main{position:sticky;top:0;z-index:50;box-shadow:0 2px 18px rgba(11,37,69,0.2);background-image:linear-gradient(120deg, rgba(11,37,69,0.82), rgba(18,59,109,0.68)), url('tsm-hero-bg.jpg');background-size:cover;background-position:center 35%;}
+  .navwrap{display:flex;align-items:center;justify-content:space-between;height:96px;}
+  .logo{background:#fff;padding:8px 16px;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,0.18);display:inline-flex;align-items:center;}
+  nav.mainnav ul{display:flex;gap:6px;align-items:center;}
+  nav.mainnav > ul > li{position:relative;}
+  nav.mainnav > ul > li > a{padding:12px 14px;font-weight:600;font-size:15px;color:#fff;border-radius:8px;display:block;}
+  nav.mainnav > ul > li:hover > a{color:var(--accent-light);}
+  .dropdown{position:absolute;top:100%;left:0;background:#fff;min-width:280px;box-shadow:var(--shadow);border-radius:10px;padding:10px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s;}
+  nav.mainnav > ul > li:hover .dropdown{opacity:1;visibility:visible;transform:translateY(0);}
+  .dropdown a{display:block;padding:9px 12px;border-radius:7px;font-size:14px;color:var(--text);}
+  .dropdown a:hover{background:var(--surface);color:var(--accent);}
+  .header-cta{display:flex;align-items:center;gap:16px;}
+  .header-phone{font-weight:700;color:#fff;font-size:15px;}
+  .header-phone small{display:block;color:#dbe6f5;font-weight:500;font-size:12px;}
+  .burger{display:none;font-size:26px;background:none;border:none;color:#fff;cursor:pointer;}
+
+  /* Page hero / breadcrumb */
+  .page-hero{background:var(--surface);border-bottom:1px solid var(--border);padding:40px 0;}
+  .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);font-weight:600;flex-wrap:wrap;}
+  .breadcrumb a{color:var(--muted);}
+  .breadcrumb a:hover{color:var(--accent);}
+  .breadcrumb span.sep{color:var(--border);}
+  .breadcrumb span.current{color:var(--accent);}
+  .page-hero h1{font-size:28px;font-weight:800;color:var(--navy);letter-spacing:-.4px;margin-top:12px;}
+  .page-hero p{color:var(--muted);font-size:15px;max-width:640px;margin-top:8px;}
+
+  /* Generic card */
+  .card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);padding:26px;}
+
+  /* Footer */
+  footer{background:#fff;color:var(--muted);padding:64px 0 0;border-top:1px solid var(--border);}
+  .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:44px;border-bottom:1px solid var(--border);}
+  .footer-grid p{font-size:13.5px;color:var(--muted);margin-top:14px;line-height:1.7;}
+  .footer-grid h6{color:var(--navy);font-size:14.5px;margin-bottom:18px;letter-spacing:.5px;text-transform:uppercase;}
+  .footer-grid ul li{margin-bottom:10px;}
+  .footer-grid ul a{font-size:13.5px;color:var(--muted);}
+  .footer-grid ul a:hover{color:var(--accent);}
+  .footer-social{display:flex;gap:10px;margin-top:18px;}
+  .footer-social a{width:34px;height:34px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:14px;}
+  .footer-social a:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:13px;color:var(--muted);flex-wrap:wrap;gap:10px;}
+
+  /* Certificates */
+  .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px;}
+  .cert-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);padding:30px 26px;text-align:center;transition:.25s;}
+  .cert-card:hover{transform:translateY(-6px);border-color:var(--accent);}
+  .cert-icon{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--navy),var(--navy-light));display:flex;align-items:center;justify-content:center;margin:0 auto 18px;}
+  .cert-icon svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2;}
+  .cert-card h4{font-size:16.5px;color:var(--navy);margin-bottom:6px;font-weight:700;}
+  .cert-card .issuer{font-size:12px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px;}
+  .cert-card p{font-size:13.5px;color:var(--muted);margin-bottom:16px;}
+  .cert-card .req-btn{font-size:13px;font-weight:700;color:var(--navy);border:1.5px solid var(--border);padding:9px 18px;border-radius:999px;display:inline-block;}
+  .cert-card .req-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .cert-note{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px 28px;margin-top:36px;font-size:14px;color:var(--muted);display:flex;gap:14px;align-items:flex-start;}
+  @media(max-width:1024px){.cert-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:768px){.cert-grid{grid-template-columns:1fr;}}
+
+
+  @media(max-width:768px){
+    nav.mainnav{display:none;}
+    .burger{display:block;}
+    .header-phone{display:none;}
+    .footer-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-left">
+      <span>📞 +90 212 000 00 00</span>
+      <span>✉️ info@ornekenerji.com</span>
+      <span>📍 Silifke, Mersin</span>
+    </div>
+    <div class="topbar-right">
+      <div class="lang-switch">
+        <a href="index.html" class="active">TR</a> / <a href="index-en.html" class="">EN</a>
+      </div>
+      <div class="topbar-social">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="https://www.instagram.com/akkuyunukleer/" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="main">
+  <div class="container navwrap">
+    <a href="index.html" class="logo" aria-label="TSM Enerji">
+      <img src="tsm-enerji-logo.png" alt="TSM Enerji" style="height:46px;width:auto;">
+    </a>
+
+    <nav class="mainnav">
+      <ul>
+        <li><a href="index.html#anasayfa">Anasayfa</a></li>
+        <li><a href="index.html#kurumsal">Kurumsal</a>
+          <ul class="dropdown">
+            <li><a href="index.html#kurumsal">Hakkımızda</a></li>
+            <li><a href="index.html#kurumsal">Kalite Politikamız</a></li>
+            <li><a href="index.html#kurumsal">İlkelerimiz</a></li>
+            <li><a href="belgelerimiz.html">Belgelerimiz</a></li>
+            <li><a href="kariyer.html">Kariyer</a></li>
+            <li><a href="sss.html">Sıkça Sorulan Sorular</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#hizmetler">Hizmetlerimiz</a>
+          <ul class="dropdown">
+            <li><a href="hizmet-uretim-bakim.html">Enerji Üretim Tesisleri İşletme &amp; Bakım</a></li>
+            <li><a href="hizmet-elektrik-altyapi.html">Elektrik Altyapı ve Şebeke Hizmetleri</a></li>
+            <li><a href="hizmet-yenilenebilir-enerji.html">Yenilenebilir Enerji Projeleri (GES/RES)</a></li>
+            <li><a href="hizmet-enerji-verimliligi.html">Enerji Verimliliği Danışmanlığı</a></li>
+            <li><a href="hizmet-trafo-og.html">Trafo ve Orta Gerilim Sistemleri</a></li>
+            <li><a href="hizmet-enh.html">Enerji Nakil Hattı (ENH) Hizmetleri</a></li>
+            <li><a href="hizmet-muhendislik-proje.html">Mühendislik ve Proje Yönetimi</a></li>
+            <li><a href="hizmet-isg.html">İş Sağlığı ve Güvenliği Danışmanlığı</a></li>
+          </ul>
+        </li>
+        <li><a href="projelerimiz.html">Projelerimiz</a></li>
+        <li><a href="index.html#referanslar">Referanslar</a></li>
+        <li><a href="index.html#haberler">Haberler</a></li>
+        <li><a href="index.html#iletisim">İletişim</a></li>
+        <li><a href="dashboard.html">Panel</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-cta">
+      <div class="header-phone">
+        <small>Bize Ulaşın</small>
+        +90 212 000 00 00
+      </div>
+      <a href="teklif-iste.html" class="btn btn-accent">Teklif İste</a>
+      <button class="burger" aria-label="Menü">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- Page hero / breadcrumb -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Anasayfa</a>
+      <span class="sep">/</span>
+      <span class="current">Belgelerimiz</span>
+    </div>
+    <h1>Belgelerimiz</h1>
+    <p>TSM Enerji'nin kalite, çevre, iş güvenliği ve enerji piyasası faaliyetlerine ilişkin sertifika ve yetki belgeleri.</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="cert-grid">
+
+      <div class="cert-card">
+        <div class="cert-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L20 5 V11 C20 16 16.5 20 12 22 C7.5 20 4 16 4 11 V5 Z"/><path d="M8.5 12 L11 14.5 L15.5 9.5"/></svg></div>
+        <div class="issuer">ISO 9001</div>
+        <h4>Kalite Yönetim Sistemi</h4>
+        <p>Hizmet süreçlerimizin uluslararası standartlarda, ölçülebilir ve sürekli iyileştirilen bir kalite yönetim sistemiyle yürütüldüğünü belgeler.</p>
+        <a href="teklif-iste.html" class="req-btn">Belge Talep Et</a>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 11-14h-7z"/></svg></div>
+        <div class="issuer">EPDK</div>
+        <h4>Enerji Piyasası Lisansı</h4>
+        <p>Enerji Piyasası Düzenleme Kurumu tarafından verilen lisans kapsamında üretim ve danışmanlık faaliyetlerimizi yürütüyoruz.</p>
+        <a href="teklif-iste.html" class="req-btn">Belge Talep Et</a>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v7"/><path d="M9 21V10"/><path d="M15 21V10"/></svg></div>
+        <div class="issuer">TEDAŞ</div>
+        <h4>Onaylı Yüklenici Belgesi</h4>
+        <p>Elektrik şebeke altyapısı çalışmalarında TEDAŞ tarafından yetkilendirilmiş yüklenici olarak faaliyet gösteriyoruz.</p>
+        <a href="teklif-iste.html" class="req-btn">Belge Talep Et</a>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div class="issuer">ISO 45001</div>
+        <h4>İş Sağlığı ve Güvenliği Yönetim Sistemi</h4>
+        <p>Saha operasyonlarımızda çalışan sağlığı ve güvenliğini önceliklendiren uluslararası standarda uyumumuzu belgeler.</p>
+        <a href="teklif-iste.html" class="req-btn">Belge Talep Et</a>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 5.5 2 9 0 5.523-4.477 9-9 9Z"/><path d="M2 21c0-4 2.5-8 7-9"/></svg></div>
+        <div class="issuer">ISO 14001</div>
+        <h4>Çevre Yönetim Sistemi</h4>
+        <p>Faaliyetlerimizi çevresel etkileri azaltacak ve sürdürülebilirliği destekleyecek şekilde yönetmemizi sağlayan sistemi belgeler.</p>
+        <a href="teklif-iste.html" class="req-btn">Belge Talep Et</a>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div class="issuer">TMGD</div>
+        <h4>Tehlikeli Madde Güvenlik Danışmanlığı Yetkisi</h4>
+        <p>Tehlikeli madde taşıma, depolama ve elleçleme süreçlerinde mevzuata uygun danışmanlık verme yetkisini belgeler.</p>
+        <a href="teklif-iste.html" class="req-btn">Belge Talep Et</a>
+      </div>
+
+    </div>
+
+    <div class="cert-note">
+      <span>ℹ️</span>
+      <span>Belgelerimizin güncel kopyalarını, ihale veya tedarikçi değerlendirme süreçleriniz için "Teklif İste" formu üzerinden veya doğrudan info@ornekenerji.com adresinden talep edebilirsiniz.</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="tsm-enerji-logo.png" alt="TSM Enerji" style="height:40px;width:auto;display:block;">
+        </div>
+        <p>TSM Enerji; enerji üretim, iletim, dağıtım, yenilenebilir enerji ve bakım-onarım hizmetlerinde güvenilir çözüm ortağınız.</p>
+        <div class="footer-social">
+          <a href="#">f</a><a href="#">in</a><a href="https://www.instagram.com/akkuyunukleer/" target="_blank" rel="noopener">ig</a>
+        </div>
+      </div>
+      <div>
+        <h6>Kurumsal</h6>
+        <ul>
+          <li><a href="index.html#kurumsal">Hakkımızda</a></li>
+          <li><a href="belgelerimiz.html">Belgelerimiz</a></li>
+          <li><a href="kariyer.html">Kariyer</a></li>
+          <li><a href="sss.html">Sıkça Sorulan Sorular</a></li>
+        </ul>
+      </div>
+      <div>
+        <h6>Hizmetlerimiz</h6>
+        <ul>
+          <li><a href="hizmet-uretim-bakim.html">Enerji Üretim Tesisleri İşletme &amp; Bakım</a></li>
+          <li><a href="hizmet-elektrik-altyapi.html">Elektrik Altyapı ve Şebeke Hizmetleri</a></li>
+          <li><a href="hizmet-yenilenebilir-enerji.html">Yenilenebilir Enerji Projeleri</a></li>
+          <li><a href="projelerimiz.html">Projelerimiz</a></li>
+        </ul>
+      </div>
+      <div>
+        <h6>İletişim</h6>
+        <ul>
+          <li>Silifke, Mersin</li>
+          <li>+90 212 000 00 00</li>
+          <li>info@ornekenerji.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TSM Enerji. Tüm hakları saklıdır.</span>
+      <span>Demo amaçlı hazırlanmıştır.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

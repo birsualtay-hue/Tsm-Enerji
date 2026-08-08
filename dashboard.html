@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TSM Enerji | Operasyon &amp; Proje Paneli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --navy:#0B2545;
+    --navy-light:#123B6D;
+    --accent:#FF6B35;
+    --accent-light:#FF8C5A;
+    --blue:#4EA1D3;
+    --blue-light:#BFE0F2;
+    --bg:#F3F5F9;
+    --card:#FFFFFF;
+    --text:#1F2937;
+    --muted:#6B7A90;
+    --border:#E6EAF1;
+    --radius:16px;
+    --shadow:0 8px 26px rgba(11,37,69,0.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);padding:22px;}
+  .wrap{max-width:1440px;margin:0 auto;}
+
+  /* Topbar */
+  .topbar{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 26px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;border:1px solid var(--border);}
+  .topbar-left{display:flex;align-items:center;gap:14px;}
+  .topbar-left .dot{width:10px;height:10px;border-radius:50%;background:#2ECC71;box-shadow:0 0 0 4px rgba(46,204,113,0.18);}
+  .topbar h1{font-size:20px;font-weight:800;color:var(--navy);letter-spacing:-.3px;}
+  .topbar-sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+  .topbar-right{display:flex;align-items:center;gap:18px;}
+  .topbar-right img{height:34px;width:auto;}
+  .refresh-pill{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);padding:8px 14px;border-radius:999px;font-size:12.5px;color:var(--muted);font-weight:600;}
+  .refresh-pill svg{width:14px;height:14px;stroke:var(--accent);}
+
+  /* Floating side nav */
+  .side-nav{position:fixed;left:22px;top:50%;transform:translateY(-50%);background:var(--card);border-radius:999px;box-shadow:var(--shadow);border:1px solid var(--border);padding:14px 10px;display:flex;flex-direction:column;gap:16px;z-index:40;}
+  .side-nav a{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--navy);background:var(--bg);}
+  .side-nav a.active{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;}
+  .side-nav svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;}
+
+  /* Grid */
+  .kpi-row{display:grid;grid-template-columns:1fr 1fr 1fr 1.15fr 1.5fr;gap:18px;margin-bottom:18px;}
+  .row-2{display:grid;grid-template-columns:1.15fr 1fr 1.15fr;gap:18px;}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);padding:20px;}
+  .card h3{font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:14px;text-transform:uppercase;letter-spacing:.4px;}
+  .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .card-head select{border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12.5px;color:var(--text);background:var(--bg);font-family:inherit;}
+
+  /* Donut cards */
+  .donut-card{display:flex;flex-direction:column;align-items:center;text-align:center;}
+  .donut-wrap{position:relative;width:132px;height:132px;margin:4px 0 10px;}
+  .donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .donut-center b{font-size:20px;color:var(--navy);font-weight:800;}
+  .donut-legend{display:flex;gap:14px;font-size:11.5px;color:var(--muted);font-weight:600;}
+  .legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;}
+
+  /* Total project card */
+  .proj-card b.big{font-size:34px;color:var(--navy);font-weight:800;}
+  .proj-top{display:flex;justify-content:space-between;align-items:flex-start;}
+  .proj-badge{background:linear-gradient(135deg,var(--accent),var(--accent-light));color:#fff;font-weight:800;font-size:18px;width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;}
+  .proj-spark{height:60px;margin-top:10px;}
+  .proj-foot{font-size:11.5px;color:var(--muted);margin-top:8px;font-weight:600;}
+
+  /* Labor cost card */
+  .labor-card b{display:block;}
+  .labor-label{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.3px;}
+  .labor-value{font-size:19px;color:var(--navy);font-weight:800;margin:2px 0 10px;}
+  .labor-chart{height:70px;margin-top:8px;}
+
+  /* Illustration card */
+  .illus-card{display:flex;align-items:center;justify-content:center;overflow:hidden;padding:10px;}
+  .illus-card svg{width:100%;height:auto;max-height:210px;}
+
+  /* Bar chart panels */
+  .chart-tall{height:300px;}
+  .avg-tag{position:absolute;font-size:11px;color:var(--muted);font-weight:700;background:var(--card);padding:2px 6px;border-radius:6px;}
+
+  /* Map panel */
+  .map-flex{display:flex;gap:16px;align-items:stretch;}
+  .map-visual{flex:1;background:linear-gradient(160deg,var(--navy),var(--navy-light));border-radius:12px;position:relative;min-height:260px;overflow:hidden;}
+  .map-visual svg{position:absolute;inset:0;width:100%;height:100%;}
+  .map-table{flex:1;font-size:12.5px;}
+  .map-table table{width:100%;border-collapse:collapse;}
+  .map-table th{text-align:left;color:var(--muted);font-weight:700;font-size:11px;text-transform:uppercase;padding-bottom:8px;border-bottom:1px solid var(--border);}
+  .map-table td{padding:8px 0;border-bottom:1px solid var(--border);color:var(--text);font-weight:600;}
+  .map-table td.pct{text-align:right;color:var(--navy);font-weight:800;}
+
+  @media(max-width:1200px){
+    .kpi-row{grid-template-columns:repeat(3,1fr);}
+    .kpi-row > :nth-child(4),.kpi-row > :nth-child(5){grid-column:span 1.5;}
+    .row-2{grid-template-columns:1fr;}
+  }
+  @media(max-width:760px){
+    .kpi-row{grid-template-columns:1fr 1fr;}
+    .side-nav{display:none;}
+    body{padding:14px;}
+    .map-flex{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+<div class="side-nav">
+  <a class="active" href="#"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg></a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg></a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-7"/></svg></a>
+  <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></a>
+</div>
+
+<div class="wrap">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="dot"></span>
+      <div>
+        <h1>TSM Enerji — Operasyon &amp; Proje Paneli</h1>
+        <div class="topbar-sub">Enerji üretim, saha ve proje yönetimi özet görünümü</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="index.html" style="font-size:12.5px;font-weight:700;color:var(--navy);">← Web Sitesine Dön</a>
+      <div class="refresh-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        Son güncelleme: 05.08.2026 16:40
+      </div>
+      <a href="index.html"><img src="tsm-enerji-logo.png" alt="TSM Enerji"></a>
+    </div>
+  </div>
+
+  <!-- KPI Row -->
+  <div class="kpi-row">
+
+    <div class="card donut-card">
+      <h3>Toplam Sözleşme Bedeli</h3>
+      <div class="donut-wrap"><canvas id="donutContract"></canvas>
+        <div class="donut-center"><b>₺1,24 B</b></div>
+      </div>
+      <div class="donut-legend">
+        <span><span class="legend-dot" style="background:var(--navy)"></span>Tamamlanan %68</span>
+        <span><span class="legend-dot" style="background:var(--blue-light)"></span>Devam Eden %32</span>
+      </div>
+    </div>
+
+    <div class="card donut-card">
+      <h3>Toplam Personel</h3>
+      <div class="donut-wrap"><canvas id="donutStaff"></canvas>
+        <div class="donut-center"><b>156</b></div>
+      </div>
+      <div class="donut-legend">
+        <span><span class="legend-dot" style="background:var(--navy)"></span>Erkek %71</span>
+        <span><span class="legend-dot" style="background:var(--accent)"></span>Kadın %29</span>
+      </div>
+    </div>
+
+    <div class="card proj-card">
+      <h3>Aktif Proje</h3>
+      <div class="proj-top">
+        <b class="big">12</b>
+        <span class="proj-badge">↑</span>
+      </div>
+      <div class="proj-spark"><canvas id="sparkProject"></canvas></div>
+      <div class="proj-foot">Ort. Maliyet Süreci: %94,2</div>
+    </div>
+
+    <div class="card labor-card">
+      <h3>İşçilik Maliyeti</h3>
+      <div class="labor-label">Gerçekleşen ₺</div>
+      <div class="labor-value">48,6 M</div>
+      <div class="labor-label">Bütçe ₺</div>
+      <div class="labor-value">52,1 M</div>
+      <div class="labor-chart"><canvas id="laborChart"></canvas></div>
+    </div>
+
+    <div class="card illus-card">
+      <svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#EAF2FA"/><stop offset="100%" stop-color="#F7FAFD"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="420" height="240" fill="url(#skyGrad)" rx="18"/>
+        <ellipse cx="210" cy="215" rx="180" ry="16" fill="#DCE6F0"/>
+        <!-- sun -->
+        <circle cx="350" cy="45" r="22" fill="#FFD9A0"/>
+        <!-- wind turbine -->
+        <g transform="translate(70,40)">
+          <rect x="-4" y="60" width="8" height="120" fill="#0B2545"/>
+          <circle cx="0" cy="60" r="6" fill="#123B6D"/>
+          <g stroke="#4EA1D3" stroke-width="7" stroke-linecap="round">
+            <line x1="0" y1="60" x2="6" y2="10"/>
+            <line x1="0" y1="60" x2="42" y2="82"/>
+            <line x1="0" y1="60" x2="-34" y2="90"/>
+          </g>
+        </g>
+        <!-- transmission tower -->
+        <g transform="translate(300,90)" stroke="#123B6D" stroke-width="3" fill="none">
+          <path d="M0 130 L-20 40 L20 40 Z"/>
+          <path d="M-14 60 L14 60 M-10 80 L10 80 M-6 100 L6 100"/>
+          <line x1="-30" y1="35" x2="30" y2="35"/>
+          <line x1="-30" y1="35" x2="-45" y2="15"/>
+          <line x1="30" y1="35" x2="45" y2="15"/>
+        </g>
+        <!-- solar panel array -->
+        <g transform="translate(120,150)">
+          <polygon points="0,40 90,40 110,10 20,10" fill="#0B2545"/>
+          <polygon points="6,36 84,36 100,14 24,14" fill="#4EA1D3" opacity="0.85"/>
+          <line x1="30" y1="14" x2="14" y2="36" stroke="#0B2545" stroke-width="1.5"/>
+          <line x1="55" y1="14" x2="42" y2="36" stroke="#0B2545" stroke-width="1.5"/>
+          <line x1="80" y1="14" x2="70" y2="36" stroke="#0B2545" stroke-width="1.5"/>
+        </g>
+        <g transform="translate(190,150)">
+          <polygon points="0,40 90,40 110,10 20,10" fill="#0B2545"/>
+          <polygon points="6,36 84,36 100,14 24,14" fill="#FF6B35" opacity="0.85"/>
+          <line x1="30" y1="14" x2="14" y2="36" stroke="#0B2545" stroke-width="1.5"/>
+          <line x1="55" y1="14" x2="42" y2="36" stroke="#0B2545" stroke-width="1.5"/>
+          <line x1="80" y1="14" x2="70" y2="36" stroke="#0B2545" stroke-width="1.5"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Row 2 -->
+  <div class="row-2">
+
+    <div class="card">
+      <div class="card-head">
+        <h3 style="margin:0;">Proje İlerleme (MWh)</h3>
+        <select><option>Tümü</option><option>GES Projeleri</option><option>RES Projeleri</option></select>
+      </div>
+      <div class="chart-tall"><canvas id="progressBar"></canvas></div>
+    </div>
+
+    <div class="card">
+      <h3>Departmana Göre Personel Sayısı</h3>
+      <div class="chart-tall"><canvas id="deptBar"></canvas></div>
+    </div>
+
+    <div class="card">
+      <h3>Bölgelere Göre Üretim İlerlemesi (%)</h3>
+      <div class="map-flex">
+        <div class="map-visual">
+          <svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30 150 C20 110 45 70 90 55 C130 42 170 45 205 65 C235 82 240 115 225 140 C235 155 230 175 210 182 C195 205 165 210 140 200 C110 212 75 205 55 185 C35 190 20 175 30 150 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+            <g fill="#FF8C5A">
+              <circle cx="120" cy="95" r="5"/>
+              <circle cx="80" cy="120" r="5"/>
+              <circle cx="160" cy="80" r="5"/>
+              <circle cx="190" cy="120" r="5"/>
+              <circle cx="70" cy="160" r="5"/>
+              <circle cx="150" cy="150" r="5"/>
+              <circle cx="200" cy="160" r="5"/>
+              <circle cx="110" cy="175" r="5"/>
+            </g>
+            <text x="130" y="240" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="13" font-family="Inter, sans-serif" font-weight="600">TÜRKİYE</text>
+          </svg>
+        </div>
+        <div class="map-table">
+          <table>
+            <thead><tr><th>Bölge</th><th style="text-align:right;">İlerleme</th></tr></thead>
+            <tbody>
+              <tr><td>Ankara</td><td class="pct">%97,1</td></tr>
+              <tr><td>İzmir</td><td class="pct">%100,3</td></tr>
+              <tr><td>Antalya</td><td class="pct">%100,9</td></tr>
+              <tr><td>Konya</td><td class="pct">%86,1</td></tr>
+              <tr><td>Mersin</td><td class="pct">%76,4</td></tr>
+              <tr><td>Gaziantep</td><td class="pct">%126,5</td></tr>
+              <tr><td>Adana</td><td class="pct">%112,8</td></tr>
+              <tr><td>Kayseri</td><td class="pct">%79,5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.color = '#6B7A90';
+
+// Contract donut
+new Chart(document.getElementById('donutContract'), {
+  type: 'doughnut',
+  data: { labels:['Tamamlanan','Devam Eden'], datasets:[{ data:[68,32], backgroundColor:['#0B2545','#BFE0F2'], borderWidth:0 }] },
+  options: { cutout:'72%', plugins:{ legend:{display:false}, tooltip:{enabled:true} } }
+});
+
+// Staff donut
+new Chart(document.getElementById('donutStaff'), {
+  type: 'doughnut',
+  data: { labels:['Erkek','Kadın'], datasets:[{ data:[71,29], backgroundColor:['#0B2545','#FF6B35'], borderWidth:0 }] },
+  options: { cutout:'72%', plugins:{ legend:{display:false}, tooltip:{enabled:true} } }
+});
+
+// Sparkline project trend
+new Chart(document.getElementById('sparkProject'), {
+  type: 'line',
+  data: { labels:['O','Ş','M','N','M','H'], datasets:[{ data:[10,11,9,12,13,12], borderColor:'#0B2545', borderWidth:2.5, pointRadius:0, tension:.4, fill:false }] },
+  options: { responsive:true, maintainAspectRatio:false, scales:{ x:{display:false}, y:{display:false} }, plugins:{ legend:{display:false}, tooltip:{enabled:false} } }
+});
+
+// Labor cost area chart
+new Chart(document.getElementById('laborChart'), {
+  type: 'line',
+  data: { labels:['Oca','Şub','Mar','Nis','May','Haz'],
+    datasets:[
+      { label:'Gerçekleşen', data:[6.2,7.1,7.8,8.4,9.0,10.1], borderColor:'#0B2545', backgroundColor:'rgba(11,37,69,0.12)', fill:true, tension:.4, pointRadius:0, borderWidth:2 },
+      { label:'Bütçe', data:[6.8,7.5,8.2,8.9,9.6,11.1], borderColor:'#BFE0F2', backgroundColor:'rgba(191,224,242,0.25)', fill:true, tension:.4, pointRadius:0, borderWidth:2 }
+    ]},
+  options:{ responsive:true, maintainAspectRatio:false, scales:{ x:{display:false}, y:{display:false} }, plugins:{ legend:{display:false}, tooltip:{enabled:false} } }
+});
+
+// Progress bar (horizontal)
+new Chart(document.getElementById('progressBar'), {
+  type:'bar',
+  data:{
+    labels:['GES-101','GES-102','RES-103','RES-104','ENH-105','TRF-106','GES-107','RES-108'],
+    datasets:[
+      { label:'Planlanan MWh', data:[3800,3200,2900,2600,2300,2000,1700,1500], backgroundColor:'#BFE0F2', borderRadius:4, barThickness:10 },
+      { label:'Gerçekleşen MWh', data:[3400,3100,2200,2500,1600,1900,1200,1400], backgroundColor:'#0B2545', borderRadius:4, barThickness:10 }
+    ]
+  },
+  options:{
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{ x:{ grid:{color:'#EEF1F6'}, ticks:{ callback:v=>v/1000+'K' } }, y:{ grid:{display:false} } },
+    plugins:{ legend:{ position:'top', align:'start', labels:{ boxWidth:10, usePointStyle:true, font:{size:11} } } }
+  }
+});
+
+// Department bar with avg line
+const deptLabels = ['PMO','Elektrik','Mekanik','İSG','Saha Operasyon'];
+const deptData = [10,34,28,12,46];
+const avg = deptData.reduce((a,b)=>a+b,0)/deptData.length;
+new Chart(document.getElementById('deptBar'), {
+  type:'bar',
+  data:{
+    labels:deptLabels,
+    datasets:[
+      { data:deptData, backgroundColor:'#4EA1D3', borderRadius:6, barThickness:16 },
+      { type:'line', data:Array(deptLabels.length).fill(avg), borderColor:'#FF6B35', borderDash:[6,4], borderWidth:2, pointRadius:0 }
+    ]
+  },
+  options:{
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{ x:{ grid:{color:'#EEF1F6'} }, y:{ grid:{display:false} } },
+    plugins:{ legend:{display:false} }
+  }
+});
+</script>
+
+</body>
+</html>

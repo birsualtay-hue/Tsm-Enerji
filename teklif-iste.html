@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teklif İste | TSM Enerji</title>
+<meta name="description" content="TSM Enerji'den enerji üretim, elektrik altyapı, yenilenebilir enerji ve mühendislik hizmetleri için hızlıca teklif talep edin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B2545;
+    --navy-light:#123B6D;
+    --accent:#FF6B35;
+    --accent-light:#FF8C5A;
+    --bg:#FFFFFF;
+    --surface:#F5F7FA;
+    --card:#FFFFFF;
+    --text:#1F2937;
+    --muted:#64748B;
+    --border:#E5E9F0;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(11,37,69,0.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;}
+  img{max-width:100%;display:block;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  section{padding:80px 0;}
+  .section-tag{color:var(--accent);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;}
+  .section-title{font-size:34px;font-weight:800;color:var(--navy);margin-top:10px;letter-spacing:-0.5px;}
+  .section-sub{color:var(--muted);max-width:640px;margin-top:14px;font-size:16px;}
+  .center{text-align:center;margin-left:auto;margin-right:auto;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:999px;font-weight:700;font-size:15px;transition:.25s;border:2px solid transparent;cursor:pointer;}
+  .btn-accent{background:linear-gradient(135deg,var(--accent),var(--accent-light));color:#fff;box-shadow:0 8px 20px rgba(255,107,53,0.35);}
+  .btn-accent:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,107,53,0.45);}
+  .btn-outline{border-color:rgba(255,255,255,0.5);color:#fff;}
+  .btn-outline:hover{background:rgba(255,255,255,0.12);}
+  .btn-navy{border-color:var(--navy);color:var(--navy);}
+  .btn-navy:hover{background:var(--navy);color:#fff;}
+
+  /* Topbar */
+  .topbar{background:var(--navy);color:#cfd9ea;font-size:13px;}
+  .topbar .container{display:flex;justify-content:space-between;align-items:center;height:40px;flex-wrap:wrap;gap:6px;}
+  .topbar-left{display:flex;gap:22px;flex-wrap:wrap;}
+  .topbar a{color:#cfd9ea;}
+  .topbar-left span{display:inline-flex;align-items:center;gap:6px;}
+  .topbar-right{display:flex;align-items:center;gap:16px;}
+  .lang-switch a{font-weight:700;color:#cfd9ea;padding:3px 7px;border-radius:5px;}
+  .lang-switch a.active{background:rgba(255,255,255,0.15);color:#fff;}
+  .topbar-social{display:flex;gap:14px;}
+  .topbar-social a{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:12px;}
+  .topbar-social a:hover{background:var(--accent);}
+
+  /* Header */
+  header.main{position:sticky;top:0;z-index:50;box-shadow:0 2px 18px rgba(11,37,69,0.2);background-image:linear-gradient(120deg, rgba(11,37,69,0.82), rgba(18,59,109,0.68)), url('tsm-hero-bg.jpg');background-size:cover;background-position:center 35%;}
+  .navwrap{display:flex;align-items:center;justify-content:space-between;height:96px;}
+  .logo{background:#fff;padding:8px 16px;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,0.18);display:inline-flex;align-items:center;}
+  .logo svg{height:52px;width:auto;}
+  nav.mainnav ul{display:flex;gap:6px;align-items:center;}
+  nav.mainnav > ul > li{position:relative;}
+  nav.mainnav > ul > li > a{padding:12px 14px;font-weight:600;font-size:15px;color:#fff;border-radius:8px;display:block;}
+  nav.mainnav > ul > li:hover > a{color:var(--accent-light);}
+  .dropdown{position:absolute;top:100%;left:0;background:#fff;min-width:280px;box-shadow:var(--shadow);border-radius:10px;padding:10px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s;}
+  nav.mainnav > ul > li:hover .dropdown{opacity:1;visibility:visible;transform:translateY(0);}
+  .dropdown a{display:block;padding:9px 12px;border-radius:7px;font-size:14px;color:var(--text);}
+  .dropdown a:hover{background:var(--surface);color:var(--accent);}
+  .header-cta{display:flex;align-items:center;gap:16px;}
+  .header-phone{font-weight:700;color:#fff;font-size:15px;}
+  .header-phone small{display:block;color:#dbe6f5;font-weight:500;font-size:12px;}
+  .burger{display:none;font-size:26px;background:none;border:none;color:#fff;cursor:pointer;}
+
+  /* Page hero (breadcrumb banner) */
+  .page-hero{background:var(--surface);border-bottom:1px solid var(--border);padding:44px 0;}
+  .page-hero h1{font-size:30px;font-weight:800;color:var(--navy);letter-spacing:-.5px;}
+  .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);font-weight:600;margin-top:10px;}
+  .breadcrumb a{color:var(--muted);}
+  .breadcrumb a:hover{color:var(--accent);}
+  .breadcrumb span.sep{color:var(--border);}
+  .breadcrumb span.current{color:var(--accent);}
+
+  /* Quote section */
+  .quote-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:start;}
+  .quote-form-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);padding:36px;}
+  .quote-form-card h2{font-size:21px;color:var(--navy);font-weight:800;margin-bottom:6px;}
+  .quote-form-card > p.hint{color:var(--muted);font-size:14px;margin-bottom:26px;}
+  .form-section-title{font-size:12.5px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.6px;margin:26px 0 14px;}
+  .form-section-title:first-of-type{margin-top:0;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .form-row.full{grid-template-columns:1fr;}
+  label{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px;display:block;}
+  input,textarea,select{width:100%;padding:12px 14px;border-radius:9px;border:1px solid var(--border);font-family:inherit;font-size:14px;background:var(--surface);color:var(--text);}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);}
+  textarea{resize:vertical;min-height:130px;}
+  .file-drop{border:1.5px dashed var(--border);border-radius:10px;padding:22px;text-align:center;background:var(--surface);color:var(--muted);font-size:13px;}
+  .file-drop input{margin-top:10px;}
+  .kvkk-row{display:flex;align-items:flex-start;gap:10px;margin:20px 0;font-size:13px;color:var(--muted);}
+  .kvkk-row input{width:auto;margin-top:3px;}
+  .quote-submit{width:100%;justify-content:center;padding:15px;font-size:15.5px;}
+
+  /* Sidebar */
+  .side-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);padding:26px;margin-bottom:20px;}
+  .side-card h3{font-size:15.5px;color:var(--navy);font-weight:800;margin-bottom:18px;}
+  .steps-list{display:grid;gap:18px;}
+  .step-item{display:flex;gap:14px;}
+  .step-num{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;flex:none;}
+  .step-item h5{font-size:14px;color:var(--navy);margin-bottom:3px;}
+  .step-item p{font-size:12.5px;color:var(--muted);margin:0;}
+  .side-contact-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border);}
+  .side-contact-item:last-child{border-bottom:none;}
+  .side-contact-item .icon-badge{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,var(--navy),var(--navy-light));display:flex;align-items:center;justify-content:center;flex:none;}
+  .side-contact-item .icon-badge svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2;}
+  .side-contact-item h5{font-size:13px;color:var(--navy);margin-bottom:2px;}
+  .side-contact-item p{font-size:13px;color:var(--muted);margin:0;}
+  .call-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--navy);color:#fff;padding:13px;border-radius:10px;font-weight:700;font-size:14px;margin-top:6px;}
+  .call-btn:hover{background:var(--navy-light);}
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .badge-pill{background:var(--surface);border:1px solid var(--border);color:var(--navy);font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:999px;}
+
+  /* Footer */
+  footer{background:#fff;color:var(--muted);padding:64px 0 0;border-top:1px solid var(--border);}
+  .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:44px;border-bottom:1px solid var(--border);}
+  .footer-logo svg{height:44px;width:auto;}
+  .footer-grid p{font-size:13.5px;color:var(--muted);margin-top:14px;line-height:1.7;}
+  .footer-grid h6{color:var(--navy);font-size:14.5px;margin-bottom:18px;letter-spacing:.5px;text-transform:uppercase;}
+  .footer-grid ul li{margin-bottom:10px;}
+  .footer-grid ul a{font-size:13.5px;color:var(--muted);}
+  .footer-grid ul a:hover{color:var(--accent);}
+  .footer-social{display:flex;gap:10px;margin-top:18px;}
+  .footer-social a{width:34px;height:34px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:14px;}
+  .footer-social a:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:13px;color:var(--muted);flex-wrap:wrap;gap:10px;}
+
+  @media(max-width:1024px){
+    .quote-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;row-gap:34px;}
+  }
+  @media(max-width:768px){
+    nav.mainnav{display:none;}
+    .burger{display:block;}
+    .header-phone{display:none;}
+    .form-row{grid-template-columns:1fr;}
+    .section-title{font-size:26px;}
+    .footer-grid{grid-template-columns:1fr;}
+    .quote-form-card{padding:24px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-left">
+      <span>📞 +90 212 000 00 00</span>
+      <span>✉️ info@ornekenerji.com</span>
+      <span>📍 Silifke, Mersin</span>
+    </div>
+    <div class="topbar-right">
+    <div class="lang-switch">
+      <a href="index-en.html">EN</a> / <a href="#" class="active">TR</a>
+    </div>
+    <div class="topbar-social">
+      <a href="#" aria-label="Facebook">f</a>
+      <a href="#" aria-label="LinkedIn">in</a>
+      <a href="https://www.instagram.com/akkuyunukleer/" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="main">
+  <div class="container navwrap">
+    <a href="index.html" class="logo" aria-label="TSM Enerji">
+      <img src="tsm-enerji-logo.png" alt="TSM Enerji" style="height:46px;width:auto;">
+    </a>
+
+    <nav class="mainnav">
+      <ul>
+        <li><a href="index.html#anasayfa">Anasayfa</a></li>
+        <li><a href="index.html#kurumsal">Kurumsal</a>
+          <ul class="dropdown">
+            <li><a href="index.html#kurumsal">Hakkımızda</a></li>
+            <li><a href="index.html#kurumsal">Kalite Politikamız</a></li>
+            <li><a href="index.html#kurumsal">İlkelerimiz</a></li>
+            <li><a href="belgelerimiz.html">Belgelerimiz</a></li>
+            <li><a href="kariyer.html">Kariyer</a></li>
+            <li><a href="sss.html">Sıkça Sorulan Sorular</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#hizmetler">Hizmetlerimiz</a>
+          <ul class="dropdown">
+            <li><a href="index.html#hizmetler">Enerji Üretim Tesisleri İşletme &amp; Bakım</a></li>
+            <li><a href="index.html#hizmetler">Elektrik Altyapı ve Şebeke Hizmetleri</a></li>
+            <li><a href="index.html#hizmetler">Yenilenebilir Enerji Projeleri (GES/RES)</a></li>
+            <li><a href="index.html#hizmetler">Enerji Verimliliği Danışmanlığı</a></li>
+            <li><a href="index.html#hizmetler">Trafo ve Orta Gerilim Sistemleri</a></li>
+            <li><a href="index.html#hizmetler">Enerji Nakil Hattı (ENH) Hizmetleri</a></li>
+          </ul>
+        </li>
+        <li><a href="projelerimiz.html">Projelerimiz</a></li>
+        <li><a href="index.html#referanslar">Referanslar</a></li>
+        <li><a href="index.html#haberler">Haberler</a></li>
+        <li><a href="index.html#iletisim">İletişim</a></li>
+        <li><a href="dashboard.html">Panel</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-cta">
+      <div class="header-phone">
+        <small>Bize Ulaşın</small>
+        +90 212 000 00 00
+      </div>
+      <a href="teklif-iste.html" class="btn btn-accent">Teklif İste</a>
+      <button class="burger" aria-label="Menü">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- Page hero / breadcrumb -->
+<div class="page-hero">
+  <div class="container">
+    <h1>Teklif İste</h1>
+    <div class="breadcrumb">
+      <a href="index.html">Anasayfa</a>
+      <span class="sep">/</span>
+      <span class="current">Teklif İste</span>
+    </div>
+  </div>
+</div>
+
+<!-- Quote section -->
+<section>
+  <div class="container quote-grid">
+
+    <div class="quote-form-card">
+      <h2>Teklif Talep Formu</h2>
+      <p class="hint">Aşağıdaki formu doldurun, uzman ekibimiz talebinizi inceleyip 24-48 saat içinde sizinle iletişime geçsin.</p>
+
+      <form onsubmit="return false;">
+        <div class="form-section-title">İletişim Bilgileri</div>
+        <div class="form-row">
+          <div><label>Ad Soyad *</label><input type="text" placeholder="Adınız Soyadınız" required></div>
+          <div><label>Firma / Kurum</label><input type="text" placeholder="Firma adı (varsa)"></div>
+        </div>
+        <div class="form-row">
+          <div><label>Telefon *</label><input type="text" placeholder="05xx xxx xx xx" required></div>
+          <div><label>E-posta *</label><input type="email" placeholder="ornek@eposta.com" required></div>
+        </div>
+
+        <div class="form-section-title">Proje Bilgileri</div>
+        <div class="form-row">
+          <div>
+            <label>Hizmet Kategorisi *</label>
+            <select required>
+              <option value="">Seçiniz</option>
+              <option>Enerji Üretim Tesisleri İşletme &amp; Bakım</option>
+              <option>Elektrik Altyapı ve Şebeke Hizmetleri</option>
+              <option>Yenilenebilir Enerji Projeleri (GES/RES)</option>
+              <option>Enerji Verimliliği Danışmanlığı</option>
+              <option>Trafo ve Orta Gerilim Sistemleri</option>
+              <option>Enerji Nakil Hattı (ENH) Hizmetleri</option>
+              <option>Mühendislik ve Proje Yönetimi</option>
+              <option>İş Sağlığı ve Güvenliği Danışmanlığı</option>
+              <option>Diğer</option>
+            </select>
+          </div>
+          <div><label>Proje / Tesis Konumu</label><input type="text" placeholder="İl / İlçe"></div>
+        </div>
+        <div class="form-row">
+          <div><label>Tahmini Kapasite</label><input type="text" placeholder="Örn: 5 MW"></div>
+          <div><label>Tahmini Bütçe (Opsiyonel)</label><input type="text" placeholder="Örn: 2.000.000 ₺"></div>
+        </div>
+        <div class="form-row full">
+          <div><label>Proje Detayı *</label><textarea placeholder="İhtiyacınızı ve proje detaylarını kısaca anlatın..." required></textarea></div>
+        </div>
+        <div class="form-row full">
+          <div>
+            <label>Dosya Ekle (Opsiyonel)</label>
+            <div class="file-drop">
+              Teknik çizim, keşif fotoğrafı veya doküman ekleyebilirsiniz.<br>
+              <input type="file">
+              <div style="font-size:11.5px;margin-top:8px;">PDF, DWG, JPG, PNG · Maks. 10MB</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kvkk-row">
+          <input type="checkbox" id="kvkk" required>
+          <label for="kvkk" style="font-weight:500;color:var(--muted);">Kişisel verilerimin, talebimin değerlendirilmesi amacıyla TSM Enerji tarafından işlenmesini kabul ediyorum.</label>
+        </div>
+
+        <button type="submit" class="btn btn-accent quote-submit">Teklif Talebini Gönder</button>
+      </form>
+    </div>
+
+    <div>
+      <div class="side-card">
+        <h3>Süreç Nasıl İşliyor?</h3>
+        <div class="steps-list">
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <div><h5>Talebiniz Alınır</h5><p>Formu doldurduğunuzda talebiniz ilgili birime iletilir.</p></div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <div><h5>Ön Değerlendirme &amp; Saha Analizi</h5><p>Uzman ekibimiz ihtiyacınızı analiz eder, gerekirse saha keşfi planlanır.</p></div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <div><h5>Teklif Hazırlanır</h5><p>Size özel teknik ve ticari teklif 24-48 saat içinde hazırlanır.</p></div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">4</span>
+            <div><h5>Sözleşme &amp; Başlangıç</h5><p>Onay sonrası proje planlaması ve saha çalışmaları başlar.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h3>Bize Doğrudan Ulaşın</h3>
+        <div class="side-contact-item">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><h5>Adres</h5><p>Silifke, Mersin</p></div>
+        </div>
+        <div class="side-contact-item">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92Z"/></svg></div>
+          <div><h5>Telefon</h5><p>+90 212 000 00 00</p></div>
+        </div>
+        <div class="side-contact-item">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4Z"/><path d="m4 6 8 7 8-7"/></svg></div>
+          <div><h5>E-posta</h5><p>info@ornekenerji.com</p></div>
+        </div>
+        <a href="tel:+902120000000" class="call-btn">📞 Hemen Ara</a>
+      </div>
+
+      <div class="side-card">
+        <h3>Belgelerimiz</h3>
+        <div class="badge-row">
+          <span class="badge-pill">ISO 9001</span>
+          <span class="badge-pill">EPDK Lisanslı</span>
+          <span class="badge-pill">TEDAŞ Onaylı</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="tsm-enerji-logo.png" alt="TSM Enerji" style="height:40px;width:auto;display:block;">
+        </div>
+        <p>TSM Enerji; enerji üretim, iletim, dağıtım, yenilenebilir enerji ve bakım-onarım hizmetlerinde güvenilir çözüm ortağınız.</p>
+        <div class="footer-social">
+          <a href="#">f</a><a href="#">in</a><a href="https://www.instagram.com/akkuyunukleer/" target="_blank" rel="noopener">ig</a>
+        </div>
+      </div>
+      <div>
+        <h6>Kurumsal</h6>
+        <ul>
+          <li><a href="index.html#kurumsal">Hakkımızda</a></li>
+          <li><a href="index.html#kurumsal">Kalite Politikamız</a></li>
+          <li><a href="index.html#kurumsal">İlkelerimiz</a></li>
+          <li><a href="belgelerimiz.html">Belgelerimiz</a></li>
+          <li><a href="kariyer.html">Kariyer</a></li>
+          <li><a href="sss.html">Sıkça Sorulan Sorular</a></li>
+          <li><a href="index.html#referanslar">Referanslarımız</a></li>
+        </ul>
+      </div>
+      <div>
+        <h6>Hizmetlerimiz</h6>
+        <ul>
+          <li><a href="index.html#hizmetler">Enerji Üretim Tesisleri İşletme &amp; Bakım</a></li>
+          <li><a href="index.html#hizmetler">Elektrik Altyapı ve Şebeke Hizmetleri</a></li>
+          <li><a href="index.html#hizmetler">Yenilenebilir Enerji Projeleri</a></li>
+          <li><a href="index.html#hizmetler">Enerji Verimliliği Danışmanlığı</a></li>
+          <li><a href="index.html#hizmetler">Mühendislik ve Proje Yönetimi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h6>İletişim</h6>
+        <ul>
+          <li>Silifke, Mersin</li>
+          <li>+90 212 000 00 00</li>
+          <li>info@ornekenerji.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TSM Enerji. Tüm hakları saklıdır.</span>
+      <span>Demo amaçlı hazırlanmıştır.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
